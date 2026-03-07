@@ -1,14 +1,14 @@
 # Social & SEO Skill
 
-A reusable skill for agentic coding assistants that implements comprehensive SEO and social sharing for web apps and games.
+A reusable skill for agentic coding assistants that implements comprehensive SEO and social sharing for any website — games, apps, blogs, portfolios, business sites, documentation, and more.
 
 ## What It Does
 
 This skill guides an AI assistant through implementing:
 
 - **Phase 1 (Essential)**: Meta tags, Open Graph, Twitter Cards, social card images, favicons, robots.txt, sitemap.xml
-- **Phase 2 (Enhancement)**: PWA manifest, JSON-LD structured data, share buttons with Web Share API
-- **Phase 3 (Advanced)**: Shareable result links with encoded state for scores/achievements
+- **Phase 2 (Enhancement)**: JSON-LD structured data (templates for games, apps, blogs, portfolios, business, docs), share buttons with Web Share API, optional PWA with service worker
+- **Phase 3 (Advanced)**: Shareable result/state links with encoded URL parameters
 
 ## Files
 
@@ -142,12 +142,16 @@ For any AI coding assistant, you can paste the skill content directly:
 ```
 your-project/
 ├── index.html          # Updated <head> with meta tags
-├── favicon.png         # 32x32 browser tab icon
+├── favicon.ico         # 32x32 legacy browser icon
+├── icon.svg            # Scalable modern browser icon
 ├── apple-touch-icon.png # 180x180 iOS home screen
-├── icon-192.png        # 192x192 Android/PWA
-├── icon-512.png        # 512x512 PWA splash
+├── icon-192.png        # 192x192 Android/PWA (PWA only)
+├── icon-512.png        # 512x512 PWA splash (PWA only)
 ├── social-card.jpg     # 1200x630 social preview
-├── manifest.json       # PWA configuration
+├── manifest.json       # PWA configuration (PWA only)
+├── sw.js               # Service worker (PWA only)
+├── screenshot-wide.png # 1280x720 PWA install preview (PWA only)
+├── screenshot-mobile.png # 750x1334 PWA install preview (PWA only)
 ├── robots.txt          # Search engine instructions
 └── sitemap.xml         # Page listing for search engines
 ```
@@ -158,11 +162,12 @@ Before running the skill, gather:
 
 | Information | Example | Used For |
 |-------------|---------|----------|
-| App/Game name | "My App" | Title, OG tags |
+| Site name | "My Site" | Title, OG tags |
+| Site type | game, app, art/gallery, blog, personal, etc. | Structured data |
 | Tagline | "A Short Tagline" | Meta description |
 | Full description | 150-160 characters | Meta tags |
-| Production domain | myapp.example.com | URLs |
-| Brand/Studio name | "My Studio" | og:site_name |
+| Production domain | mysite.example.com | URLs |
+| Brand/Author name | "My Studio" or "Jane Doe" | og:site_name |
 | Primary color | #3b82f6 | theme-color |
 | Secondary color | #1e40af | PWA background |
 
